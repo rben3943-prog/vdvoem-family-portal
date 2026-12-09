@@ -1,0 +1,129 @@
+{
+  "profile": {
+    "name": "Артур"
+  },
+  "members": [
+    {
+      "id": "yuvomi-1",
+      "name": "Артур",
+      "color": "#FF3B30"
+    }
+  ],
+  "shopping": [],
+  "tasks": [],
+  "plans": [],
+  "expenses": [],
+  "goals": [],
+  "wishes": [],
+  "shoppingCategories": [
+    {
+      "name": "Obst & Gemüse",
+      "icon": "apple"
+    },
+    {
+      "name": "Backwaren",
+      "icon": "wheat"
+    },
+    {
+      "name": "Milchprodukte",
+      "icon": "milk"
+    },
+    {
+      "name": "Fleisch & Fisch",
+      "icon": "beef"
+    },
+    {
+      "name": "Tiefkühl",
+      "icon": "snowflake"
+    },
+    {
+      "name": "Getränke",
+      "icon": "cup-soda"
+    },
+    {
+      "name": "Haushalt",
+      "icon": "spray-can"
+    },
+    {
+      "name": "Drogerie",
+      "icon": "pill"
+    },
+    {
+      "name": "Sonstiges",
+      "icon": "shopping-basket"
+    }
+  ],
+  "budgetCategories": [
+    {
+      "name": "Housing / Home",
+      "type": "expense",
+      "key": "housing"
+    },
+    {
+      "name": "Food",
+      "type": "expense",
+      "key": "food"
+    },
+    {
+      "name": "Transport",
+      "type": "expense",
+      "key": "transport"
+    },
+    {
+      "name": "Personal Care / Health",
+      "type": "expense",
+      "key": "personal_health"
+    },
+    {
+      "name": "Leisure and Entertainment",
+      "type": "expense",
+      "key": "leisure"
+    },
+    {
+      "name": "Shopping and Clothing",
+      "type": "expense",
+      "key": "shopping_clothing"
+    },
+    {
+      "name": "Education",
+      "type": "expense",
+      "key": "education"
+    },
+    {
+      "name": "Financial Services and Other",
+      "type": "expense",
+      "key": "financial_other"
+    },
+    {
+      "name": "Erwerbseinkommen",
+      "type": "income",
+      "key": "Erwerbseinkommen"
+    },
+    {
+      "name": "Kapitalerträge",
+      "type": "income",
+      "key": "Kapitalerträge"
+    },
+    {
+      "name": "Geschenke & Transfers",
+      "type": "income",
+      "key": "Geschenke & Transfers"
+    },
+    {
+      "name": "Sozialleistungen",
+      "type": "income",
+      "key": "Sozialleistungen"
+    },
+    {
+      "name": "Sonstiges Einkommen",
+      "type": "income",
+      "key": "Sonstiges Einkommen"
+    },
+    {
+      "name": "Subscription",
+      "type": "expense",
+      "key": "subscriptions"
+    }
+  ],
+  "importedAt": "2026-12-09T10:25:08.816Z"
+}
