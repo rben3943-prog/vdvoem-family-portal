@@ -21,7 +21,7 @@
 .login-card .brand{color:#293822;display:block;line-height:1.2}
 .family-app{--hosting-badge-space:72px}
 @media(max-width:800px){
- .sidebar{bottom:calc(var(--hosting-badge-space) + env(safe-area-inset-bottom,0px));height:76px;padding:6px 8px}
- .main-content{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
+ .family-app .sidebar{bottom:calc(var(--hosting-badge-space) + env(safe-area-inset-bottom,0px));height:76px;padding:6px 8px}
+ .family-app .main-content{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
  .family-app::after{content:"";position:fixed;inset:auto 0 0;height:calc(var(--hosting-badge-space) + env(safe-area-inset-bottom,0px));background:#fffefa;border-top:1px solid #e1e8d7;pointer-events:none;z-index:19}
 }
