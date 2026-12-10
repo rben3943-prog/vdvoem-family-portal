@@ -10,20 +10,22 @@
     "dev": "next dev --hostname 127.0.0.1 --port 5190",
     "build": "next build --webpack",
     "start": "next start --hostname 127.0.0.1 --port 5190",
-    "test": "node --test tests/email-auth.test.mjs tests/database.test.mjs"
+    "test": "node --test tests/email-auth.test.mjs tests/database.test.mjs tests/push.test.mjs"
   },
   "dependencies": {
     "@netlify/database": "latest",
-    "next": "16.3.4",
+    "lucide-react": "1.31.0",
+    "next": "^16.5.1",
     "react": "19.2.6",
     "react-dom": "19.2.6",
-    "lucide-react": "1.31.0"
+    "web-push": "^4.0.0"
   },
   "devDependencies": {
-    "typescript": "5.9.3",
+    "@electric-sql/pglite": "latest",
     "@types/node": "^22.19.19",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "@electric-sql/pglite": "latest"
+    "@types/web-push": "^3.6.4",
+    "typescript": "5.9.3"
   }
 }

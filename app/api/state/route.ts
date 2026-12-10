@@ -4,6 +4,8 @@ import {publicMember} from '../../../server/email-auth';
 import {familyMembers} from '../../../server/family-members';
 import { validatePayload,collections,type Household } from '../../model';
 import initial from '../../../server/migration.json';
+import {dispatchChanges} from '../../../server/push-core';
+import {deliverPush,pushConfigured} from '../../../server/push-runtime';
 export const dynamic='force-dynamic';
 type Row={owner_id:string;payload:string;version:number;updated_at:string};
 const headers={'Cache-Control':'no-store','Content-Type':'application/json; charset=utf-8'};
@@ -37,6 +39,8 @@ export async function PUT(request:Request){
   const now=new Date().toISOString();
   const result=await db.prepare('UPDATE households SET payload=?,version=version+1,updated_at=? WHERE id=? AND version=?').bind(JSON.stringify(next),now,'home',body.version).run();
   if(result.meta.changes!==1)return json({error:'Данные изменились на другом устройстве. Обновите страницу и повторите.'},409);
+  // A push outage must never turn a successfully saved edit into a failed save.
+  if(pushConfigured())try{await dispatchChanges(db,current,next,member,deliverPush);}catch{console.warn('Push dispatch unavailable');}
   return json({data:next,version:body.version+1,updatedAt:now});
  }catch{return json({error:'Не удалось сохранить изменения. Повторите попытку.'},503);}
 }
