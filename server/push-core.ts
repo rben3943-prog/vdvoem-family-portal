@@ -1,7 +1,7 @@
 import type {Database} from './database-core';
 import type {Household,Collection} from '../app/model';
 export type Subscription={endpoint:string;keys:{p256dh:string;auth:string}};
-export type PushMessage={title:string;body:string;url:string;tag:string};
+export type PushMessage={title:string;body:string;url:string;tag:string;ttl?:number};
 export type Delivery=(subscription:Subscription,message:PushMessage)=>Promise<unknown>;
 type PushRow={id:string;endpoint:string;p256dh:string;auth:string};
 export function validSubscription(value:unknown):value is Subscription {

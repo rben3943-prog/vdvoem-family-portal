@@ -1,5 +1,5 @@
 export type Member={id:string;name:string;color?:string};
-export type Item={id:string;title:string;done?:boolean;note?:string;quantity?:string;category?:string;link?:string;list?:string;ownerId?:string;scope?:'personal'|'shared';amount?:number|null;type?:'income'|'expense';date?:string;time?:string;due?:string;location?:string;target?:number;saved?:number;createdAt:string};
+export type Item={id:string;title:string;done?:boolean;completedAt?:string;note?:string;quantity?:string;category?:string;link?:string;list?:string;ownerId?:string;scope?:'personal'|'shared';amount?:number|null;type?:'income'|'expense';date?:string;time?:string;due?:string;location?:string;target?:number;saved?:number;createdAt:string};
 export type Collection='shopping'|'tasks'|'plans'|'expenses'|'goals'|'wishes';
 export type Household={profile:{name:string};members:Member[];shopping:Item[];tasks:Item[];plans:Item[];expenses:Item[];goals:Item[];wishes:Item[];shoppingCategories:{name:string;icon?:string}[];budgetCategories:{name:string;type:string;key:string}[];importedAt:string};
 export const collections:Collection[]=['shopping','tasks','plans','expenses','goals','wishes'];

@@ -38,6 +38,11 @@
 }
 
 :root{--night:#11252d;--surface:#19343e;--surface-hover:#24434e;--line:#35515b;--ink:#edf3f4;--muted:#adc0c7;--accent:#b2d3bd;color-scheme:dark}
+.calendar-hint{font-size:12px;line-height:1.8;color:var(--muted);margin:-5px 0 21px;max-width:630px}
+.plan-row.completed .plan-info strong{color:#b0b7bc}
+.plan-row.completed .date-stamp{background:#303d44;color:#b0b7bc}
+.plan-row.completed .plan-info small,.plan-row.completed .plan-info p{color:#97a3ab}
+.plan-completed-label{display:block;color:#a4afb6;font-size:11px;margin-top:7px}
 body{background:var(--night);color:var(--ink)}
 .sidebar,.topbar,.panel,.summary-card,.money-stat,.wish-card,.editor,.login-card,.search,.wish-tools>select{background:var(--surface);color:var(--ink);border-color:var(--line)}
 .family-app .sidebar{background:var(--surface)}
