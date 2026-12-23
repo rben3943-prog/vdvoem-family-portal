@@ -2,7 +2,7 @@
 import {useEffect,useRef,useState,type ChangeEvent} from 'react';
 import {Camera,ImagePlus,X} from 'lucide-react';
 type Photo={version:number;width:number;height:number};
-async function resized(file:File){
+export async function resized(file:File){
  if(file.size>20*1024*1024)throw Error('Выберите фото размером до 20 МБ.');
  if(!/^image\/(jpeg|png|webp|heic|heif)$/.test(file.type))throw Error('Выберите фотографию JPEG, PNG или WebP.');
  const bitmap=await createImageBitmap(file,{imageOrientation:'from-image'});

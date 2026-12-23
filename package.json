@@ -10,7 +10,7 @@
     "dev": "next dev --hostname 127.0.0.1 --port 5190",
     "build": "next build --webpack",
     "start": "next start --hostname 127.0.0.1 --port 5190",
-    "test": "node --test tests/email-auth.test.mjs tests/database.test.mjs tests/push.test.mjs tests/photo.test.mjs tests/calendar.test.mjs tests/cooking.test.mjs"
+    "test": "node --test tests/email-auth.test.mjs tests/database.test.mjs tests/push.test.mjs tests/photo.test.mjs tests/calendar.test.mjs tests/cooking.test.mjs tests/feed.test.mjs"
   },
   "dependencies": {
     "@netlify/database": "latest",

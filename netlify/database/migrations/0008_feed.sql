@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS feed_posts (
+ seq BIGSERIAL PRIMARY KEY, id TEXT UNIQUE NOT NULL, author_id TEXT NOT NULL,
+ body TEXT NOT NULL, credit TEXT NOT NULL DEFAULT '', kind TEXT NOT NULL,
+ image_base64 TEXT, created_at TEXT NOT NULL, deleted_at TEXT
+);

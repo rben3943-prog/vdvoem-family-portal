@@ -1,0 +1,37 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,readdirSync} from 'node:fs';
+import ts from 'typescript';
+import sharp from 'sharp';
+import {PGlite} from '@electric-sql/pglite';
+const transpile=s=>ts.transpileModule(s,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText;
+const url=s=>'data:text/javascript;base64,'+Buffer.from(transpile(s)).toString('base64');
+const {PostgresDatabase}=await import(url(readFileSync('server/database-core.ts','utf8')));
+const imageURL=url(readFileSync('server/photo-image.ts','utf8').replace("'sharp'",JSON.stringify(import.meta.resolve('sharp'))));
+const source=readFileSync('app/api/feed/route.ts','utf8').replace(/import \{currentMember,mutationError\}[^;]+;/,"const currentMember=async()=>globalThis.feedMember;const mutationError=r=>r.headers.get('origin')!==new URL(r.url).origin?new Response('{}',{status:403}):null;").replace(/import \{database\}[^;]+;/,'const database=()=>globalThis.feedDB;').replace("'../../../server/photo-image'",JSON.stringify(imageURL));
+const api=await import(url(source));
+const base='https://family.test/api/feed';
+const request=(method,body,origin='https://family.test')=>new Request(base,{method,headers:{origin,'content-type':'application/json'},body:JSON.stringify(body)});
+test('feed persists both authors, rejects outsiders, deduplicates retries and allows only own recoverable removal',async()=>{
+ const pg=new PGlite();try{for(const f of readdirSync('netlify/database/migrations').sort())await pg.exec(readFileSync('netlify/database/migrations/'+f,'utf8'));
+ const client={query:async(sql,p=[])=>{const r=await pg.query(sql,p);return {rows:r.rows,rowCount:r.affectedRows??r.rows.length};},release(){}};globalThis.feedDB=new PostgresDatabase({...client,connect:async()=>client});globalThis.feedMember=null;
+ assert.equal((await api.GET(new Request(base))).status,401);assert.equal((await api.POST(request('POST',{}))).status,401);
+ globalThis.feedMember={id:'a'};assert.equal((await api.POST(request('POST',{},'https://other.test'))).status,403);
+ const post={id:crypto.randomUUID(),body:'Цитата <script> только текст',credit:'Автор',kind:'quote'};
+ assert.equal((await api.POST(request('POST',{...post,body:'',image:null}))).status,400);
+ assert.equal((await api.POST(request('POST',{...post,image:'data:image/svg+xml;base64,PHN2Zz4='}))).status,400);
+ assert.equal((await api.POST(request('POST',post))).status,200);assert.equal((await api.POST(request('POST',post))).status,200);
+ let page=await (await api.GET(new Request(base))).json();assert.equal(page.posts.length,1);assert.equal(page.posts[0].body,post.body);assert.equal(page.posts[0].author_id,'a');assert.equal(page.posts[0].has_image,false);
+ globalThis.feedMember={id:'b'};assert.equal((await api.PATCH(request('PATCH',{id:post.id,restore:false}))).status,403);
+ await api.POST(request('POST',{...post,id:crypto.randomUUID(),body:'Вторая запись'}));
+ globalThis.feedMember={id:'a'};assert.equal((await api.PATCH(request('PATCH',{id:post.id,restore:false}))).status,200);page=await (await api.GET(new Request(base))).json();assert.equal(page.posts.length,1);
+ assert.equal((await api.PATCH(request('PATCH',{id:post.id,restore:true}))).status,200);page=await (await api.GET(new Request(base))).json();assert.equal(page.posts.length,2);
+ const older=await (await api.GET(new Request(base+'?before='+page.posts[0].seq))).json();assert.equal(older.posts.length,1);assert.equal(older.posts[0].id,post.id);
+ assert.equal((await api.GET(new Request(base+'?before=invalid'))).status,400);
+ const photoId=crypto.randomUUID(),jpeg=await sharp({create:{width:16,height:16,channels:3,background:'#11252d'}}).jpeg().toBuffer();
+ assert.equal((await api.POST(request('POST',{...post,id:photoId,body:'',kind:'note',image:'data:image/jpeg;base64,'+jpeg.toString('base64')}))).status,200);
+ const img=await api.GET(new Request(base+'?image='+photoId));assert.equal(img.status,200);assert.equal(img.headers.get('content-type'),'image/jpeg');assert.ok((await img.arrayBuffer()).byteLength>0);
+ await api.PATCH(request('PATCH',{id:photoId,restore:false}));assert.equal((await api.GET(new Request(base+'?image='+photoId))).status,404);
+ globalThis.feedMember=null;assert.equal((await api.GET(new Request(base+'?image='+photoId))).status,401);
+ }finally{await pg.close();delete globalThis.feedDB;delete globalThis.feedMember;}
+});
